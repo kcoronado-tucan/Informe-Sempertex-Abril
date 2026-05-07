@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sempertex — Informe Pauta Digital Abril 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0D0520;--card:#17092E;--mid:#261148;--brt:#3C1E6E;
+  --neo:#C084FC;--neo2:#A855F7;--gold:#FBC02D;--grn:#2DD491;
+  --cyan:#38BDF8;--red:#F87171;--wh:#FFFFFF;--dim:#7A5CAA;--text:#E2D9F3;
+  --meta:#3B82F6;--google:#34D399;--tiktok:#38BDF8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--brt);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,5,32,.93);
+  backdrop-filter:blur(12px);border-bottom:1px solid rgba(192,132,252,.2);
+  display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:54px}
+.nav-brand{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--neo);text-transform:uppercase}
+.nav-links{display:flex;gap:2px;list-style:none;flex-wrap:wrap}
+.nav-links a{display:block;padding:5px 10px;font-size:11px;font-weight:600;letter-spacing:.5px;
+  color:var(--dim);text-decoration:none;border-radius:6px;transition:all .2s;text-transform:uppercase}
+.nav-links a:hover,.nav-links a.active{color:var(--neo);background:rgba(192,132,252,.1)}
+@media(max-width:768px){.nav-links{display:none}}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(192,132,252,.04)1px,transparent 1px),
+  linear-gradient(90deg,rgba(192,132,252,.04)1px,transparent 1px);
+  background-size:60px 60px}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none}
+.g1{width:500px;height:500px;background:rgba(168,85,247,.18);top:-100px;left:-100px;animation:pulse 8s ease-in-out infinite}
+.g2{width:400px;height:400px;background:rgba(251,192,45,.08);bottom:-80px;right:-80px;animation:pulse 10s ease-in-out infinite reverse}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(192,132,252,.12);
+  border:1px solid rgba(192,132,252,.3);border-radius:100px;padding:6px 18px;font-size:11px;
+  font-weight:700;letter-spacing:2px;color:var(--neo);text-transform:uppercase;margin-bottom:28px}
+.badge-dot{width:6px;height:6px;background:var(--grn);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-title{font-size:clamp(40px,7vw,78px);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--wh);margin-bottom:6px}
+.hero-title span{color:var(--neo)}
+.hero-sub{font-size:clamp(20px,3.5vw,36px);font-weight:700;color:var(--dim);margin-bottom:28px;letter-spacing:-1px}
+.hero-kpis{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.hero-kpi{background:rgba(23,9,46,.85);border:1px solid rgba(192,132,252,.25);border-radius:16px;
+  padding:20px 26px;text-align:center;backdrop-filter:blur(8px);min-width:130px}
+.hero-kpi-val{font-size:30px;font-weight:900;line-height:1;margin-bottom:4px}
+.hero-kpi-lbl{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--dim);text-transform:uppercase}
+
+/* SECTIONS */
+section{padding:90px 24px;max-width:1200px;margin:0 auto}
+section.full{max-width:none;padding-left:0;padding-right:0}
+.sec-inner{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--neo);text-transform:uppercase;
+  margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';display:block;width:24px;height:2px;background:var(--neo);border-radius:1px}
+.sec-title{font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.1;letter-spacing:-1px;
+  color:var(--wh);margin-bottom:14px}
+.sec-lead{font-size:15px;line-height:1.7;color:var(--dim);max-width:680px;margin-bottom:48px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(192,132,252,.3),transparent);margin:0 24px}
+
+/* STAT STRIP */
+.stat-strip{background:var(--mid);border-top:1px solid rgba(192,132,252,.15);
+  border-bottom:1px solid rgba(192,132,252,.15);padding:36px 24px;
+  display:flex;justify-content:center;gap:56px;flex-wrap:wrap;text-align:center}
+.stat-val{font-size:40px;font-weight:900;line-height:1;margin-bottom:6px}
+.stat-lbl{font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase}
+
+/* CARDS */
+.g2c{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.g3c{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4c{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.g3c,.g4c{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g2c,.g3c,.g4c{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid rgba(192,132,252,.15);border-radius:16px;padding:26px;
+  transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(192,132,252,.4);transform:translateY(-2px)}
+.card-title{font-size:12px;font-weight:700;color:var(--neo);letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase}
+.card-val{font-size:34px;font-weight:900;line-height:1;color:var(--wh);margin-bottom:4px}
+.card-sub{font-size:12px;color:var(--dim);line-height:1.5}
+.card-badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;margin-top:8px}
+.badge-up{background:rgba(45,212,145,.15);color:var(--grn);border:1px solid rgba(45,212,145,.3)}
+.badge-dn{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+.badge-neu{background:rgba(251,192,45,.15);color:var(--gold);border:1px solid rgba(251,192,45,.3)}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:16px;border:1px solid rgba(192,132,252,.15)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--brt)}
+th{padding:12px 14px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;
+  color:var(--neo);text-transform:uppercase;white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid rgba(192,132,252,.08);color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(192,132,252,.04)}
+.tr-total{background:rgba(60,30,110,.6) !important}
+.tr-total td{font-weight:700;color:var(--wh)}
+.plat-meta{color:var(--meta);font-weight:700}
+.plat-google{color:var(--google);font-weight:700}
+.plat-tiktok{color:var(--tiktok);font-weight:700}
+.roas-hot{color:var(--grn);font-weight:700}
+.roas-mid{color:var(--gold);font-weight:700}
+.roas-low{color:var(--red);font-weight:700}
+.status-on{color:var(--grn)}
+.status-off{color:var(--dim)}
+.top-badge{background:rgba(251,192,45,.2);color:var(--gold);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700}
+
+/* FUNNEL */
+.funnel-row{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.funnel-lbl{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;width:160px;flex-shrink:0;color:var(--dim)}
+.funnel-bar-wrap{flex:1;background:rgba(255,255,255,.05);border-radius:6px;height:38px;overflow:hidden}
+.funnel-bar{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:14px;
+  font-size:13px;font-weight:700;color:var(--wh);transition:width 1.8s cubic-bezier(.16,1,.3,1)}
+.funnel-num{width:52px;text-align:right;font-size:14px;font-weight:700;flex-shrink:0}
+
+/* INSIGHT BOX */
+.insight{background:rgba(192,132,252,.07);border:1px solid rgba(192,132,252,.2);border-radius:14px;
+  padding:20px 24px;margin-top:20px;display:flex;gap:14px;align-items:flex-start}
+.insight-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.insight-body h4{font-size:13px;font-weight:700;color:var(--neo);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.insight-body p{font-size:13px;color:var(--text);line-height:1.65}
+.insight-warn{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.2)}
+.insight-warn h4{color:var(--red)}
+.insight-success{background:rgba(45,212,145,.07);border-color:rgba(45,212,145,.2)}
+.insight-success h4{color:var(--grn)}
+.insight-gold{background:rgba(251,192,45,.07);border-color:rgba(251,192,45,.2)}
+.insight-gold h4{color:var(--gold)}
+
+/* AD CARDS */
+.ad-card{background:var(--card);border:1px solid rgba(192,132,252,.15);border-radius:14px;padding:20px;
+  transition:all .3s;position:relative;overflow:hidden}
+.ad-card:hover{border-color:rgba(192,132,252,.35);transform:translateY(-2px)}
+.ad-card-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fmt-badge{padding:4px 10px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.fmt-reel{background:rgba(192,132,252,.2);color:var(--neo)}
+.fmt-post{background:rgba(251,192,45,.2);color:var(--gold)}
+.ad-name{font-size:13px;font-weight:600;color:var(--text);flex:1;line-height:1.4}
+.ad-metrics{display:flex;gap:12px}
+.ad-metric{flex:1;text-align:center;background:rgba(255,255,255,.04);border-radius:8px;padding:10px 6px}
+.ad-metric-val{font-size:16px;font-weight:800;color:var(--wh);margin-bottom:2px}
+.ad-metric-lbl{font-size:9px;font-weight:600;letter-spacing:.5px;color:var(--dim);text-transform:uppercase}
+.winner-ribbon{position:absolute;top:12px;right:12px;background:rgba(251,192,45,.2);
+  color:var(--gold);font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:.5px}
+
+/* CHART WRAP */
+.chart-wrap{background:var(--card);border:1px solid rgba(192,132,252,.15);border-radius:16px;padding:28px}
+.chart-title{font-size:12px;font-weight:700;color:var(--neo);letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+
+/* ROAS BAR (horizontal) */
+.roas-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.roas-row-lbl{font-size:12px;font-weight:600;color:var(--text);width:140px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roas-row-wrap{flex:1;background:rgba(255,255,255,.05);border-radius:4px;height:28px;overflow:hidden}
+.roas-row-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:10px;
+  font-size:12px;font-weight:700;color:var(--wh);transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+
+/* CONCLUSION TABLE */
+.conc-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(192,132,252,.1);
+  border-radius:0;overflow:hidden}
+.conc-row:first-child{border-radius:12px 12px 0 0}
+.conc-row:last-child{border-radius:0 0 12px 12px}
+.conc-cell{background:var(--card);padding:16px 20px;font-size:13px;line-height:1.6;color:var(--text)}
+.conc-cell.lft{border-left:3px solid var(--gold)}
+.conc-cell.rgt{border-left:3px solid var(--neo)}
+.conc-header{background:var(--brt);color:var(--neo);font-size:11px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;padding:10px 20px}
+
+/* BUDGET CARD */
+.budget-plat{background:var(--card);border:1px solid rgba(192,132,252,.15);border-radius:14px;padding:24px;margin-bottom:16px}
+.budget-plat-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.budget-plat-name{font-size:14px;font-weight:700;color:var(--wh)}
+.budget-plat-total{font-size:20px;font-weight:900;color:var(--gold)}
+.budget-item{display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid rgba(192,132,252,.08);font-size:13px}
+.budget-item:last-child{border-bottom:none}
+.budget-item-name{color:var(--text)}
+.budget-item-amt{color:var(--neo);font-weight:700}
+.budget-item-pct{color:var(--dim);font-size:11px;margin-left:8px}
+
+/* SEGUIMIENTO */
+.seg-card{background:var(--card);border:1px solid rgba(192,132,252,.15);border-radius:12px;
+  padding:16px;margin-bottom:8px;display:grid;gap:6px}
+.seg-mes{font-size:13px;font-weight:800;color:var(--wh);text-transform:uppercase;letter-spacing:1px}
+.seg-highlight{background:rgba(251,192,45,.08);border-color:rgba(251,192,45,.3)}
+
+/* PROGRESS BAR */
+.prog-wrap{background:rgba(255,255,255,.06);border-radius:4px;height:6px;flex:1}
+.prog-bar{height:100%;border-radius:4px;background:var(--neo);transition:width 1.5s ease}
+
+/* TABS */
+.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tab{padding:8px 18px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;cursor:pointer;transition:all .2s;background:rgba(192,132,252,.08);
+  color:var(--dim);border:1px solid rgba(192,132,252,.15)}
+.tab.active,.tab:hover{background:rgba(192,132,252,.2);color:var(--neo);border-color:rgba(192,132,252,.4)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* UTILS */
+.gold{color:var(--gold)}.grn{color:var(--grn)}.red{color:var(--red)}.neo{color:var(--neo)}
+.wh{color:var(--wh)}.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+.flex{display:flex;align-items:center;gap:12px}
+.platform-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Sempertex · Abril 2026</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Inicio</a></li>
+    <li><a href="#resumen">Resumen</a></li>
+    <li><a href="#meta">Meta</a></li>
+    <li><a href="#tiktok">TikTok</a></li>
+    <li><a href="#google">Google</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#audiencias">Audiencias</a></li>
+    <li><a href="#dist">Distribuidores</a></li>
+    <li><a href="#seguimiento">2026</a></li>
+    <li><a href="#mayo">Mayo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="badge-dot"></div>Informe Pauta Digital · Abril 2026</div>
+    <h1 class="hero-title">Sempertex <span>Abril</span></h1>
+    <p class="hero-sub">Mejor mes del año · ROAS 10x · Cumplimiento 314%</p>
+    <div class="hero-kpis">
+      <div class="hero-kpi"><div class="hero-kpi-val gold">$4.741.117</div><div class="hero-kpi-lbl">Inversión Shop</div></div>
+      <div class="hero-kpi"><div class="hero-kpi-val" style="color:var(--neo)">10,0x</div><div class="hero-kpi-lbl">ROAS Shop</div></div>
+      <div class="hero-kpi"><div class="hero-kpi-val" style="color:var(--grn)">292</div><div class="hero-kpi-lbl">Compras Shop</div></div>
+      <div class="hero-kpi"><div class="hero-kpi-val wh">$47,9M</div><div class="hero-kpi-lbl">Valor Ventas</div></div>
+      <div class="hero-kpi"><div class="hero-kpi-val" style="color:var(--gold)">1.014.765</div><div class="hero-kpi-lbl">Impresiones</div></div>
+      <div class="hero-kpi"><div class="hero-kpi-val" style="color:var(--cyan)">314%</div><div class="hero-kpi-lbl">Cumplimiento</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div><div class="stat-val gold">10%</div><div class="stat-lbl">ACoS</div></div>
+  <div><div class="stat-val" style="color:var(--neo)">$164.052</div><div class="stat-lbl">Ticket Prom.</div></div>
+  <div><div class="stat-val" style="color:var(--grn)">$16.237</div><div class="stat-lbl">CPA</div></div>
+  <div><div class="stat-val wh">$4.672</div><div class="stat-lbl">CPM</div></div>
+  <div><div class="stat-val" style="color:var(--cyan)">2,40%</div><div class="stat-lbl">CTR</div></div>
+  <div><div class="stat-val" style="color:var(--neo2)">284.303</div><div class="stat-lbl">Alcance</div></div>
+</div>
+<div class="divider"></div>
+
+<!-- RESUMEN -->
+<section id="resumen">
+  <div class="eyebrow">Pauta Digital</div>
+  <h2 class="sec-title">Resumen General de Ventas</h2>
+  <p class="sec-lead">Consolidado de todas las campañas activas en Abril 2026. Inversión total shop: <strong>$4.741.117</strong> · <strong>292 compras</strong> · Valor <strong>$47.903.243</strong> · ROAS <strong>10,0x</strong></p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Plataforma</th><th>Objetivo</th><th>Campaña</th>
+        <th>Inversión</th><th>Ventas</th><th>Val. Ventas</th>
+        <th>ROAS</th><th>CPA</th><th>Ticket Prom.</th><th>ACoS</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="plat-meta">Instagram</td><td>Visitas perfil</td><td>VISITAS AL PERFIL</td><td>$267.664</td><td>0</td><td>$—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td class="plat-meta">Meta</td><td>Ventas</td><td>SEMANA SANTA</td><td>$283.062</td><td>9</td><td>$1.019.379</td><td class="roas-mid">3,6</td><td>$31.451</td><td>$113.264</td><td>28%</td></tr>
+        <tr><td class="plat-meta">Meta</td><td>Ventas</td><td>NIÑOS</td><td>$461.403</td><td>13</td><td>$1.602.745</td><td class="roas-mid">3,5</td><td>$35.493</td><td>$123.288</td><td>29%</td></tr>
+        <tr><td class="plat-meta">Meta</td><td>Ventas</td><td>GENERAL GLOBOS</td><td>$1.025.214</td><td>62</td><td>$12.502.861</td><td class="roas-hot">12,2</td><td>$16.536</td><td>$201.659</td><td>8%</td></tr>
+        <tr><td class="plat-meta">Meta</td><td>Ventas</td><td>GENERAL FIESTA</td><td>$480.065</td><td>14</td><td>$1.383.500</td><td class="roas-low">2,9</td><td>$34.290</td><td>$98.821</td><td>35%</td></tr>
+        <tr><td class="plat-tiktok">TikTok</td><td>Ventas</td><td>GENERAL GLOBOS/FIESTAS</td><td>$638.055</td><td>15</td><td>$2.333.350</td><td class="roas-mid">3,7</td><td>$42.537</td><td>$155.557</td><td>27%</td></tr>
+        <tr><td class="plat-google">Google</td><td>Ventas</td><td>SEARCH GENERAL</td><td>$945.000</td><td>82</td><td>$11.978.180</td><td class="roas-hot">12,7</td><td>$11.524</td><td>$146.075</td><td>8%</td></tr>
+        <tr><td class="plat-google">Google</td><td>Perf. Max</td><td>PMAX GENERAL</td><td>$640.654</td><td>97</td><td>$17.083.228</td><td class="roas-hot">26,7</td><td>$6.605</td><td>$176.116</td><td>4%</td></tr>
+        <tr class="tr-total"><td colspan="3">TOTAL SHOP</td><td>$4.741.117</td><td>292</td><td>$47.903.243</td><td>10,0</td><td>$16.237</td><td>$164.052</td><td>10%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FUNNEL -->
+  <div class="mt32">
+    <h3 style="font-size:18px;font-weight:800;color:var(--wh);margin-bottom:8px">Funnel de Conversión Meta</h3>
+    <p style="font-size:13px;color:var(--dim);margin-bottom:24px">Tasa de conversión: <strong class="neo">2,68%</strong> · Rango esperado ecommerce Colombia: 1,5% – 2,2%</p>
+    <div id="funnel-container">
+      <div class="funnel-row"><span class="funnel-lbl">Visitas Página</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0%;background:linear-gradient(90deg,#4E2A8C,#7C3AED)" data-w="100">6.648</div></div><span class="funnel-num gold">6.648</span></div>
+      <div class="funnel-row"><span class="funnel-lbl">Agr. Carrito</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0%;background:linear-gradient(90deg,#6B3FA0,#A855F7)" data-w="41.7">2.772</div></div><span class="funnel-num neo">2.772</span></div>
+      <div class="funnel-row"><span class="funnel-lbl">Pagos Iniciados</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0%;background:linear-gradient(90deg,#8B5CC8,#C084FC)" data-w="6.26">416</div></div><span class="funnel-num neo">416</span></div>
+      <div class="funnel-row"><span class="funnel-lbl">Info Pago</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0%;background:linear-gradient(90deg,#FBC02D,#F59E0B)" data-w="2.68">178</div></div><span class="funnel-num gold">178</span></div>
+      <div class="funnel-row"><span class="funnel-lbl">Compras</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0%;background:linear-gradient(90deg,#2DD491,#10B981)" data-w="3.66">243</div></div><span class="funnel-num grn">243</span></div>
+    </div>
+    <div class="g3c mt16">
+      <div class="card"><div class="card-title">Tasa Conversión</div><div class="card-val neo">2,68%</div><div class="card-sub">Prom. ecom: 1,5% – 2,2%</div><span class="card-badge badge-up">↑ Por encima del promedio</span></div>
+      <div class="card"><div class="card-title">Abandono Carrito</div><div class="card-val gold">57%</div><div class="card-sub">Prom. industria: 60% – 70%</div><span class="card-badge badge-up">↓ Mejor que promedio</span></div>
+      <div class="card"><div class="card-title">Éxito de Compra</div><div class="card-val" style="color:var(--grn)">73%</div><div class="card-sub">Tasa finalización checkout</div><span class="card-badge badge-up">✓ Excelente</span></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- META -->
+<section id="meta">
+  <div class="eyebrow">Meta Ads</div>
+  <h2 class="sec-title">Campañas Meta — Abril 2026</h2>
+  <p class="sec-lead">📢 <strong>NOVEDAD:</strong> La campaña General se dividió en <strong>GLOBOS</strong> y <strong>FIESTA</strong> para optimizar audiencias y creatividades por línea de producto.</p>
+
+  <!-- Campaign overview cards -->
+  <div class="g4c">
+    <div class="card" style="border-color:rgba(251,192,45,.3)">
+      <div class="card-title" style="color:var(--gold)">General Globos</div>
+      <div class="card-val gold">12,2x</div><div class="card-sub">ROAS · $1.025.214 inv.</div>
+      <div class="mt8" style="font-size:13px;color:var(--text)">62 ventas · $12.502.861</div>
+      <span class="card-badge badge-up">ACoS 8% ✓</span>
+    </div>
+    <div class="card" style="border-color:rgba(192,132,252,.3)">
+      <div class="card-title">General Fiesta</div>
+      <div class="card-val neo">2,9x</div><div class="card-sub">ROAS · $480.065 inv.</div>
+      <div class="mt8" style="font-size:13px;color:var(--text)">14 ventas · $1.383.500</div>
+      <span class="card-badge badge-dn">ACoS 35% ↑ Optimizar</span>
+    </div>
+    <div class="card">
+      <div class="card-title">Semana Santa</div>
+      <div class="card-val" style="color:var(--cyan)">3,6x</div><div class="card-sub">ROAS · $283.062 inv.</div>
+      <div class="mt8" style="font-size:13px;color:var(--text)">9 ventas · $1.019.379</div>
+      <span class="card-badge badge-dn">2-5 Abril (4 días)</span>
+    </div>
+    <div class="card">
+      <div class="card-title">Día del Niño</div>
+      <div class="card-val" style="color:var(--cyan)">3,5x</div><div class="card-sub">ROAS · $461.403 inv.</div>
+      <div class="mt8" style="font-size:13px;color:var(--text)">13 ventas · $1.602.745</div>
+      <span class="card-badge badge-neu">18-22 Abril (5 días)</span>
+    </div>
+  </div>
+
+  <!-- TABS: Globos / Fiesta / Especiales -->
+  <div class="mt32">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('meta','globos',this)">General Globos</div>
+      <div class="tab" onclick="switchTab('meta','fiesta',this)">General Fiesta</div>
+      <div class="tab" onclick="switchTab('meta','especiales',this)">Campañas Especiales</div>
+    </div>
+
+    <!-- GLOBOS -->
+    <div id="meta-globos" class="tab-content active">
+      <h3 class="mt16" style="font-size:16px;font-weight:700;color:var(--neo);margin-bottom:6px">Grupos de Anuncios | General Globos</h3>
+      <p style="font-size:12px;color:var(--dim);margin-bottom:16px">260401 · CBO · 1-30 Abril</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Audiencia</th><th>Impr.</th><th>Alcance</th><th>Ventas</th><th>Val. Ventas</th><th>ROAS</th><th>% Conv.</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Abierto Advantage Mujeres</strong><br><span style="font-size:11px;color:var(--dim)">Toda Colombia</span></td><td>98.376</td><td>28.381</td><td>42</td><td>$8.575.388</td><td class="roas-hot">13,2</td><td>3,18%</td></tr>
+            <tr><td>2</td><td><strong>Ciudades Principales Intereses</strong><br><span style="font-size:11px;color:var(--dim)">General Nueva</span></td><td>51.637</td><td>17.908</td><td>16</td><td>$2.082.474</td><td class="roas-mid">5,6</td><td>3,30%</td></tr>
+            <tr><td>3</td><td><strong>RMK | Ciudades Principales</strong><br><span style="font-size:11px;color:var(--dim)">Remarketing base 2025</span></td><td>32.916</td><td>14.096</td><td>22</td><td>$2.245.413</td><td class="roas-hot">9,4</td><td>1,62%</td></tr>
+            <tr class="tr-total"><td colspan="2">TOTAL 1-30 Abril</td><td>182.929</td><td>60.385</td><td>80*</td><td>$12.903.275</td><td>12,2</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:var(--dim);margin-top:8px">*Incluye compras de campañas asociadas (General Nueva + RMK)</p>
+
+      <div class="insight mt16">
+        <div class="insight-icon">🏆</div>
+        <div class="insight-body">
+          <h4>Insight Clave</h4>
+          <p>La audiencia <strong>Abierto Advantage Mujeres</strong> concentró el 68% de las ventas con el mejor ROAS (13,2x). El segmento RMK mantiene alta eficiencia (9,4x) con solo el 16% del presupuesto. La separación Globos vs Fiesta permite optimizar creatividades por categoría.</p>
+        </div>
+      </div>
+
+      <!-- ROAS bars -->
+      <div class="mt24">
+        <h4 style="font-size:12px;font-weight:700;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px">ROAS por Audiencia</h4>
+        <div class="roas-row"><span class="roas-row-lbl">Advantage Mujeres</span><div class="roas-row-wrap"><div class="roas-row-bar" style="width:0%;background:var(--gold)" data-w="94.3">13,2x</div></div></div>
+        <div class="roas-row"><span class="roas-row-lbl">RMK Ciudades</span><div class="roas-row-wrap"><div class="roas-row-bar" style="width:0%;background:var(--grn)" data-w="67.1">9,4x</div></div></div>
+        <div class="roas-row"><span class="roas-row-lbl">General Nueva</span><div class="roas-row-wrap"><div class="roas-row-bar" style="width:0%;background:var(--neo2)" data-w="40">5,6x</div></div></div>
+      </div>
+
+      <!-- Best Ads -->
+      <h3 class="mt32" style="font-size:16px;font-weight:700;color:var(--neo);margin-bottom:6px">Mejores Anuncios | General Globos</h3>
+      <div class="g2c mt16">
+        <div class="ad-card"><div class="winner-ribbon">★ Mayor Volumen</div>
+          <div class="ad-card-top"><span class="fmt-badge fmt-reel">REEL</span><span class="ad-name">video asi puede quedar tu fiesta</span></div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="ad-metric-val gold">40</div><div class="ad-metric-lbl">Compras</div></div>
+            <div class="ad-metric"><div class="ad-metric-val neo">$8,9M</div><div class="ad-metric-lbl">Valor</div></div>
+            <div class="ad-metric"><div class="ad-metric-val grn">14x</div><div class="ad-metric-lbl">ROAS</div></div>
+          </div>
+        </div>
+        <div class="ad-card"><div class="winner-ribbon">★ Mejor ROAS</div>
+          <div class="ad-card-top"><span class="fmt-badge fmt-reel">REEL</span><span class="ad-name">260421 | VIDEO | GLOBOS | DYI</span></div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="ad-metric-val gold">8</div><div class="ad-metric-lbl">Compras</div></div>
+            <div class="ad-metric"><div class="ad-metric-val neo">$4,3M</div><div class="ad-metric-lbl">Valor</div></div>
+            <div class="ad-metric"><div class="ad-metric-val grn">14,7x</div><div class="ad-metric-lbl">ROAS</div></div>
+          </div>
+        </div>
+        <div class="ad-card">
+          <div class="ad-card-top"><span class="fmt-badge fmt-post">POST</span><span class="ad-name">Post cumpleaños #3</span></div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="ad-metric-val gold">6</div><div class="ad-metric-lbl">Compras</div></div>
+            <div class="ad-metric"><div class="ad-metric-val neo">$856K</div><div class="ad-metric-lbl">Valor</div></div>
+            <div class="ad-metric"><div class="ad-metric-val" style="color:var(--gold)">23x</div><div class="ad-metric-lbl">ROAS</div></div>
+          </div>
+        </div>
+        <div class="ad-card">
+          <div class="ad-card-top"><span class="fmt-badge fmt-post">POST</span><span class="ad-name">Post cumpleaños #1</span></div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="ad-metric-val gold">3</div><div class="ad-metric-lbl">Compras</div></div>
+            <div class="ad-metric"><div class="ad-metric-val neo">$484K</div><div class="ad-metric-lbl">Valor</div></div>
+            <div class="ad-metric"><div class="ad-metric-val" style="color:var(--neo)">6,7x</div><div class="ad-metric-lbl">ROAS</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIESTA -->
+    <div id="meta-fiesta" class="tab-content">
+      <h3 class="mt16" style="font-size:16px;font-weight:700;color:var(--neo);margin-bottom:6px">Grupos de Anuncios | General Fiesta</h3>
+      <p style="font-size:12px;color:var(--dim);margin-bottom:16px">260401 · CBO · 1-30 Abril</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Audiencia</th><th>Impr.</th><th>Alcance</th><th>Ventas</th><th>Val. Ventas</th><th>ROAS</th><th>% Conv.</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Acontec. Importantes</strong><br><span style="font-size:11px;color:var(--dim)">Mujeres 25-45, toda Colombia</span></td><td>44.725</td><td>21.337</td><td>13</td><td>$1.383.500</td><td class="roas-low">2,7</td><td>2,5%</td></tr>
+            <tr><td>2</td><td><strong>RMK | Compradores / Interactuaron</strong><br><span style="font-size:11px;color:var(--dim)">Remarketing caliente</span></td><td>8.500</td><td>3.200</td><td>1</td><td>$—</td><td>—</td><td>—</td></tr>
+            <tr class="tr-total"><td colspan="2">TOTAL 1-30 Abril</td><td>53.225</td><td>24.537</td><td>14</td><td>$1.383.500</td><td>2,9</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight insight-warn mt16">
+        <div class="insight-icon">⚠️</div>
+        <div class="insight-body">
+          <h4>Oportunidad de Optimización</h4>
+          <p>La campaña General Fiesta muestra ROAS 2,9x — por debajo del rango saludable (4x-6x). La audiencia de 'Acontec. importantes' tiene baja tasa de conversión (2,5%). <strong>Recomendación:</strong> probar audiencias Advantage+ (como en Globos) y ajustar creatividades hacia temática de fiestas específica.</p>
+        </div>
+      </div>
+      <h4 class="mt24" style="font-size:13px;font-weight:700;color:var(--wh);margin-bottom:16px">Top Anuncios — General Fiesta</h4>
+      <div class="g2c">
+        <div class="ad-card">
+          <div class="ad-card-top"><span class="fmt-badge fmt-reel">REEL</span><span class="ad-name">260401 | VIDEO | DYI</span></div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="ad-metric-val gold">13</div><div class="ad-metric-lbl">Compras</div></div>
+            <div class="ad-metric"><div class="ad-metric-val" style="color:var(--neo)">3,08x</div><div class="ad-metric-lbl">ROAS</div></div>
+          </div>
+        </div>
+        <div class="ad-card">
+          <div class="ad-card-top"><span class="fmt-badge fmt-reel">REEL</span><span class="ad-name">260401 | VIDEO | FESTIVO 2</span></div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="ad-metric-val gold">1</div><div class="ad-metric-lbl">Compras</div></div>
+            <div class="ad-metric"><div class="ad-metric-val" style="color:var(--neo)">3,32x</div><div class="ad-metric-lbl">ROAS</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESPECIALES -->
+    <div id="meta-especiales" class="tab-content">
+      <div class="g2c mt16">
+        <div class="card" style="border-color:rgba(56,189,248,.3)">
+          <div style="background:rgba(56,189,248,.15);border-radius:8px;padding:10px 14px;margin-bottom:16px">
+            <div style="font-size:16px;font-weight:800;color:var(--cyan)">SEMANA SANTA</div>
+            <div style="font-size:11px;color:var(--dim)">2-5 Abril (4 días)</div>
+          </div>
+          <div class="g3c" style="gap:10px">
+            <div style="text-align:center"><div style="font-size:18px;font-weight:800;color:var(--cyan)">$283.062</div><div style="font-size:10px;color:var(--dim);text-transform:uppercase">Inversión</div></div>
+            <div style="text-align:center"><div style="font-size:18px;font-weight:800;color:var(--cyan)">9</div><div style="font-size:10px;color:var(--dim);text-transform:uppercase">Ventas</div></div>
+            <div style="text-align:center"><div style="font-size:18px;font-weight:800;color:var(--cyan)">3,6x</div><div style="font-size:10px;color:var(--dim);text-transform:uppercase">ROAS</div></div>
+          </div>
+          <div class="mt16" style="background:rgba(255,255,255,.04);border-radius:8px;padding:12px">
+            <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Mejor audiencia</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text)">RMK | Ventas SEMANA SANTA</div>
+            <div style="font-size:12px;color:var(--cyan);font-weight:700;margin-top:4px">ROAS 3,6x · 9 ventas</div>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(192,132,252,.3)">
+          <div style="background:rgba(192,132,252,.15);border-radius:8px;padding:10px 14px;margin-bottom:16px">
+            <div style="font-size:16px;font-weight:800;color:var(--neo)">DÍA DEL NIÑO</div>
+            <div style="font-size:11px;color:var(--dim)">18-22 Abril (5 días)</div>
+          </div>
+          <div class="g3c" style="gap:10px">
+            <div style="text-align:center"><div style="font-size:18px;font-weight:800;color:var(--neo)">$461.403</div><div style="font-size:10px;color:var(--dim);text-transform:uppercase">Inversión</div></div>
+            <div style="text-align:center"><div style="font-size:18px;font-weight:800;color:var(--neo)">13</div><div style="font-size:10px;color:var(--dim);text-transform:uppercase">Ventas</div></div>
+            <div style="text-align:center"><div style="font-size:18px;font-weight:800;color:var(--neo)">3,5x</div><div style="font-size:10px;color:var(--dim);text-transform:uppercase">ROAS</div></div>
+          </div>
+          <div class="mt16" style="background:rgba(255,255,255,.04);border-radius:8px;padding:12px">
+            <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Mejor audiencia</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text)">Lookalike | Ventas | DIA DEL NIÑO</div>
+            <div style="font-size:12px;color:var(--neo);font-weight:700;margin-top:4px">ROAS 6,0x · 7 ventas</div>
+          </div>
+        </div>
+      </div>
+      <div class="insight mt16">
+        <div class="insight-icon">📌</div>
+        <div class="insight-body"><h4>Análisis</h4>
+          <p>Ambas campañas festivas presentan ROAS por debajo del objetivo (>6x). Día del Niño muestra mejor ACoS (29%) vs Semana Santa (28%). Para próximas fechas especiales: activar remarketing <strong>7 días antes</strong> y segmentar por comportamiento de compra previo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- TIKTOK -->
+<section id="tiktok">
+  <div class="eyebrow">TikTok Ads</div>
+  <h2 class="sec-title">Campañas TikTok — Abril 2026</h2>
+  <p class="sec-lead">260223 · Manual ABO · General Shop · 1-30 Abril · <strong>351.203 impresiones confirmadas</strong></p>
+  <div class="g4c" style="margin-bottom:32px">
+    <div class="card"><div class="card-title" style="color:var(--cyan)">Inversión</div><div class="card-val" style="color:var(--cyan)">$638.055</div></div>
+    <div class="card"><div class="card-title" style="color:var(--cyan)">Impresiones</div><div class="card-val wh">351.203</div><div class="card-sub">Confirmado xlsx</div></div>
+    <div class="card"><div class="card-title" style="color:var(--cyan)">Ventas</div><div class="card-val gold">15</div></div>
+    <div class="card"><div class="card-title" style="color:var(--cyan)">ROAS</div><div class="card-val" style="color:var(--red)">3,7x</div><div class="card-sub">Objetivo: >4x</div></div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Anuncio</th><th>Tipo</th><th>Impr.</th><th>Compras</th><th>Valor</th><th>ROAS</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>260421 | NIÑO 2</strong></td><td>REEL</td><td>24.606</td><td>4</td><td>$678.950</td><td class="roas-hot">16,2</td><td><span class="top-badge">🏆 TOP</span></td></tr>
+        <tr><td>260221 | Video 2</td><td>REEL</td><td>68.684</td><td>4</td><td>$517.000</td><td class="roas-mid">4,4</td><td class="status-on">✓ Activo</td></tr>
+        <tr><td>260221 | Video 3</td><td>REEL</td><td>70.411</td><td>2</td><td>$400.000</td><td class="roas-mid">3,6</td><td class="status-off">⏸ Pausado</td></tr>
+        <tr><td>260221 | Video 4</td><td>REEL</td><td>18.876</td><td>1</td><td>$400.000</td><td class="roas-hot">12,3</td><td class="status-off">⏸ Pausado</td></tr>
+        <tr><td>260221 | Video 1</td><td>REEL</td><td>79.907</td><td>2</td><td>$109.200</td><td class="roas-low">0,9</td><td class="status-off">⏸ Pausado</td></tr>
+        <tr><td>260421 | DIY</td><td>REEL</td><td>74.368</td><td>1</td><td>$68.200</td><td class="roas-low">0,4</td><td class="status-on">✓ Activo</td></tr>
+        <tr><td>260421 | FESTIVO 2</td><td>REEL</td><td>5.216</td><td>1</td><td>$160.000</td><td class="roas-hot">7,0</td><td class="status-on">✓ Activo</td></tr>
+        <tr><td>260421 | COQUETTE</td><td>REEL</td><td>9.135</td><td>0</td><td>$—</td><td>—</td><td class="status-on">✓ Activo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="insight insight-success mt16">
+    <div class="insight-icon">💡</div>
+    <div class="insight-body"><h4>Hallazgo</h4>
+      <p>El creative <strong>NIÑO 2</strong> (nuevo de abril) superó por amplio margen con ROAS 16,2x y 4 ventas. El Video 4 pausado tiene potencial latente (ROAS 12,3x, 1 venta). Se recomienda crear más contenido orientado a temporadas y reactivar Video 4.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- GOOGLE -->
+<section id="google">
+  <div class="eyebrow">Google Ads</div>
+  <h2 class="sec-title">Campañas Google — Abril 2026</h2>
+  <p class="sec-lead">1-30 Abril 2026 · <strong>382.014 impresiones</strong> · ROAS combinado <strong>17,3x</strong> — motor principal de eficiencia del mes.</p>
+  <div class="g4c" style="margin-bottom:32px">
+    <div class="card" style="border-color:rgba(52,211,153,.3)"><div class="card-title" style="color:var(--google)">Search ROAS</div><div class="card-val" style="color:var(--google)">12,7x</div><div class="card-sub">82 ventas · $945K inv.</div></div>
+    <div class="card" style="border-color:rgba(52,211,153,.5)"><div class="card-title" style="color:var(--google)">PMAX ROAS</div><div class="card-val" style="color:var(--grn)">26,7x</div><div class="card-sub">97 ventas · $640K inv.</div></div>
+    <div class="card"><div class="card-title">CPA PMAX</div><div class="card-val gold">$6.605</div><div class="card-sub">Más bajo del ecosistema</div></div>
+    <div class="card"><div class="card-title">ROAS Combinado</div><div class="card-val" style="color:var(--grn)">17,3x</div><div class="card-sub">163 ventas · $26,3M</div></div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Campaña</th><th>Impr.</th><th>Ventas</th><th>Val. Ventas</th><th>ROAS</th><th>CPA</th><th>Ticket</th><th>ACoS</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Search General</strong></td><td>32.227</td><td>82</td><td>$11.978.180</td><td class="roas-hot">12,7</td><td>$11.524</td><td>$146.075</td><td>8%</td></tr>
+        <tr><td>2</td><td><strong>PMAX General (260212)</strong></td><td>349.787</td><td>97</td><td>$17.083.228</td><td class="roas-hot">26,7</td><td>$6.605</td><td>$176.116</td><td>4%</td></tr>
+        <tr class="tr-total"><td colspan="2">TOTAL GOOGLE</td><td>382.014</td><td>179</td><td>$29.061.408</td><td>17,3</td><td>$9.369</td><td>—</td><td>6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="insight insight-success mt16">
+    <div class="insight-icon">🚀</div>
+    <div class="insight-body"><h4>Google Motor Principal</h4>
+      <p>PMAX con ROAS 26,7x es el canal de mayor retorno de todo el ecosistema. CTR Search de <strong>40,28%</strong> refleja altísima intención de compra. Combinado, Google aportó <strong>179 ventas y $29M</strong> en valor con solo $1,58M de inversión. <strong>Acción:</strong> incrementar presupuesto PMAX progresivamente.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- CURSOS -->
+<section id="cursos">
+  <div class="eyebrow">Cursos Sempertex</div>
+  <h2 class="sec-title">Cursos — Abril 2026</h2>
+  <p class="sec-lead">Campañas presenciales y virtuales por ciudad · <strong>80 inscripciones</strong> · ROAS <strong>10,6x</strong> · Inversión $1.775.346</p>
+  <div class="g4c" style="margin-bottom:28px">
+    <div class="card" style="border-color:rgba(251,192,45,.3)"><div class="card-title" style="color:var(--gold)">Inversión</div><div class="card-val gold">$1.775.346</div></div>
+    <div class="card"><div class="card-title">Inscripciones</div><div class="card-val wh">80</div></div>
+    <div class="card" style="border-color:rgba(45,212,145,.3)"><div class="card-title" style="color:var(--grn)">ROAS Cursos</div><div class="card-val grn">10,6x</div><div class="card-sub">Excelente > 8x</div></div>
+    <div class="card"><div class="card-title">Valor Total</div><div class="card-val" style="color:var(--neo)">$18.815.594</div></div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Campaña</th><th>Ciudad</th><th>Inversión</th><th>Ventas</th><th>Valor</th><th>ROAS</th><th>Ticket</th><th>ACoS</th></tr></thead>
+      <tbody>
+        <tr><td>Cursos Básicos</td><td>Medellín</td><td>$199.969</td><td>14</td><td>$3.097.950</td><td class="roas-hot">15,5</td><td>$221.282</td><td>6%</td></tr>
+        <tr><td><strong>Cursos Básicos</strong></td><td><strong>Bogotá</strong></td><td>$199.905</td><td><strong>27</strong></td><td>$4.912.910</td><td class="roas-hot">24,6</td><td>$181.960</td><td>4%</td></tr>
+        <tr><td>Cursos Intermedios</td><td>Neiva</td><td>$199.961</td><td>3</td><td>$800.000</td><td class="roas-mid">4,0</td><td>$266.667</td><td>25%</td></tr>
+        <tr><td>Cursos Intermedios</td><td>Ibagué</td><td>$199.982</td><td>3</td><td>$560.000</td><td class="roas-low">2,8</td><td>$186.667</td><td>36%</td></tr>
+        <tr><td>Cursos Intermedios</td><td>Medellín</td><td>$105.042</td><td>6</td><td>$2.027.700</td><td class="roas-hot">19,3</td><td>$337.950</td><td>5%</td></tr>
+        <tr><td>Cursos Intermedios</td><td>Cúcuta</td><td>$104.555</td><td class="roas-low">0</td><td>$—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Cursos Virtual</td><td>Bogotá</td><td>$99.301</td><td>6</td><td>$657.834</td><td class="roas-mid">6,6</td><td>$109.639</td><td>15%</td></tr>
+        <tr><td><strong>Convención CIG</strong></td><td><strong>Nacional</strong></td><td>$214.327</td><td><strong>21</strong></td><td>$6.759.200</td><td class="roas-hot">31,5</td><td>$321.867</td><td>3%</td></tr>
+        <tr><td>IBC Miami</td><td>USA</td><td>$452.304</td><td class="roas-low">0</td><td>$—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr class="tr-total"><td>TOTAL CURSOS</td><td></td><td>$1.775.346</td><td>80</td><td>$18.815.594</td><td>10,6</td><td>$235.195</td><td>9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="insight insight-gold mt16">
+    <div class="insight-icon">🏆</div>
+    <div class="insight-body"><h4>Top Performers</h4>
+      <p><strong>Bogotá Básicos</strong> lidera con ROAS 24,6x (27 ventas). <strong>CIG Nacional</strong>: 21 ventas y ROAS 31,5x — el mejor de cursos. IBC Miami y Cúcuta sin ventas registradas → revisar estrategia de cierre y landing pages para estos mercados.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- AUDIENCIAS -->
+<section id="audiencias">
+  <div class="eyebrow">Audiencias</div>
+  <h2 class="sec-title">Resultados por Audiencia</h2>
+  <div class="g2c">
+    <div class="chart-wrap">
+      <div class="chart-title">Compras por Edad — Meta Shop + Cursos</div>
+      <canvas id="ageChart" height="220"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Compras por Plataforma — Shop</div>
+      <canvas id="platChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="g2c mt16">
+    <div class="card">
+      <h4 style="font-size:14px;font-weight:700;color:var(--wh);margin-bottom:16px">Género — Compras</h4>
+      <div style="display:flex;gap:20px;align-items:flex-end">
+        <div style="flex:89;text-align:center">
+          <div style="font-size:48px;font-weight:900;color:var(--neo);line-height:1">89%</div>
+          <div style="font-size:13px;color:var(--dim);margin-top:4px">Femenino</div>
+          <div style="font-size:12px;color:var(--text);margin-top:2px">160 compras</div>
+        </div>
+        <div style="flex:11;text-align:center">
+          <div style="font-size:30px;font-weight:900;color:var(--dim);line-height:1">11%</div>
+          <div style="font-size:13px;color:var(--dim);margin-top:4px">Masculino</div>
+          <div style="font-size:12px;color:var(--text);margin-top:2px">20 compras</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;background:rgba(255,255,255,.06);border-radius:8px;height:12px;overflow:hidden">
+        <div style="width:89%;height:100%;background:linear-gradient(90deg,var(--neo),var(--neo2));border-radius:8px"></div>
+      </div>
+      <div style="font-size:12px;color:var(--dim);margin-top:10px">Valor: $31,2M Fem · $4,4M Masc</div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">ROAS por Plataforma</div>
+      <canvas id="roasChart" height="180"></canvas>
+    </div>
+  </div>
+  <div class="insight mt16">
+    <div class="insight-icon">📊</div>
+    <div class="insight-body"><h4>Demografía Clave</h4>
+      <p>El rango <strong>25-44 años</strong> concentra el 82% de las compras y el 82% del valor total. El grupo 25-34 lidera en volumen (79 compras, 44%) mientras el 35-44 aporta tickets ligeramente más altos. <strong>Estrategia:</strong> mantener enfoque 25-44 como core y probar creatividades premium para 45-54.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- DISTRIBUIDORES -->
+<section id="dist">
+  <div class="eyebrow">Distribuidores</div>
+  <h2 class="sec-title">KPI Sempertex Distribuidores</h2>
+  <div class="g4c" style="margin-bottom:28px">
+    <div class="card"><div class="card-title">Inversión</div><div class="card-val gold">$300.641</div><div class="card-sub">Solo Globos Publ.</div></div>
+    <div class="card"><div class="card-title">Impresiones</div><div class="card-val wh">79.345</div></div>
+    <div class="card" style="border-color:rgba(45,212,145,.3)"><div class="card-title" style="color:var(--grn)">Leads</div><div class="card-val grn">198</div></div>
+    <div class="card"><div class="card-title">CPL</div><div class="card-val" style="color:var(--neo)">$1.518</div><div class="card-sub">Excelente</div></div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Campaña</th><th>Plataforma</th><th>Inversión</th><th>Leads</th><th>CPL</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Globos Publicitarios</strong></td><td class="plat-meta">Meta</td><td>$300.641</td><td>198</td><td>$1.518</td><td class="status-on">✓ Publicado</td></tr>
+        <tr><td>Minoristas</td><td class="plat-meta">Meta</td><td>$—</td><td>0</td><td>—</td><td class="status-off">⏸ Sin activar</td></tr>
+        <tr><td>Mayoristas</td><td class="plat-meta">Meta</td><td>$—</td><td>0</td><td>—</td><td class="status-off">⏸ Sin activar</td></tr>
+        <tr><td>Leads Google</td><td class="plat-google">Google</td><td>$—</td><td>0</td><td>—</td><td class="status-off">⏸ Sin activar</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top:32px">
+    <h4 style="font-size:12px;font-weight:700;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px">Leads por Mes — 2026</h4>
+    <div style="display:flex;gap:24px;align-items:flex-end;height:80px">
+      <div style="text-align:center;flex:1">
+        <div style="height:46px;background:var(--mid);border-radius:6px 6px 0 0;display:flex;align-items:flex-end;padding-bottom:6px;justify-content:center">
+          <span style="font-size:13px;font-weight:700;color:var(--neo)">191</span></div>
+        <div style="font-size:11px;color:var(--dim);margin-top:4px">Feb</div>
+      </div>
+      <div style="text-align:center;flex:1">
+        <div style="height:56px;background:var(--brt);border-radius:6px 6px 0 0;display:flex;align-items:flex-end;padding-bottom:6px;justify-content:center">
+          <span style="font-size:13px;font-weight:700;color:var(--neo)">210</span></div>
+        <div style="font-size:11px;color:var(--dim);margin-top:4px">Mar</div>
+      </div>
+      <div style="text-align:center;flex:1">
+        <div style="height:50px;background:var(--neo2);border-radius:6px 6px 0 0;display:flex;align-items:flex-end;padding-bottom:6px;justify-content:center">
+          <span style="font-size:13px;font-weight:700;color:var(--wh)">198</span></div>
+        <div style="font-size:11px;color:var(--dim);margin-top:4px">Abr</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SEGUIMIENTO -->
+<section id="seguimiento">
+  <div class="eyebrow">Shopify 2026</div>
+  <h2 class="sec-title">Seguimiento de Ventas 2026</h2>
+  <div class="tbl-wrap" style="margin-bottom:28px">
+    <table>
+      <thead><tr><th>Mes</th><th>Objetivo</th><th>PPTO Pauta</th><th>Ventas Total</th><th>Ventas Neta</th><th>Ventas Pauta</th><th>Val. Pauta</th><th>ROAS</th><th>% Atrib.</th><th>CPA</th><th>Ticket</th><th>ACoS</th><th>Cump.</th></tr></thead>
+      <tbody>
+        <tr><td>ENE</td><td>$26,1M</td><td>$4,0M</td><td>$27,4M</td><td>$22,2M</td><td>114</td><td>$14,6M</td><td>3,6</td><td>53%</td><td>$35.241</td><td>$128.276</td><td>27%</td><td>85%</td></tr>
+        <tr><td>FEB</td><td>$18,8M</td><td>$4,4M</td><td>$32,0M</td><td>$25,7M</td><td>198</td><td>$26,7M</td><td>6,1</td><td>83%</td><td>$22.159</td><td>$134.779</td><td>16%</td><td>137%</td></tr>
+        <tr><td>MAR</td><td>$32,4M</td><td>$7,0M</td><td>$48,1M</td><td>$40,9M</td><td>257</td><td>$41,9M</td><td>6,0</td><td>87%</td><td>$27.303</td><td>$163.166</td><td>17%</td><td>126%</td></tr>
+        <tr style="background:rgba(251,192,45,.06);border:1px solid rgba(251,192,45,.2)">
+          <td><strong class="gold">ABR</strong></td><td>$20,7M</td><td>$6,5M</td><td><strong class="grn">$72,0M</strong></td><td>$59,2M</td><td><strong class="gold">372</strong></td><td><strong class="gold">$66,0M</strong></td><td class="roas-hot">10,2</td><td class="grn">93%</td><td>$17.517</td><td>$179.352</td><td class="grn">10%</td><td class="roas-hot">314%</td>
+        </tr>
+        <tr class="tr-total"><td>2026</td><td>$97,9M</td><td>$22,0M</td><td>$179,5M</td><td>$148,0M</td><td>965</td><td>$153,9M</td><td>6,7</td><td>86%</td><td>$23.781</td><td>$159.505</td><td>15%</td><td>183%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="g2c">
+    <div class="chart-wrap"><div class="chart-title">Tendencia ROAS 2026</div><canvas id="roasTrend" height="200"></canvas></div>
+    <div class="chart-wrap"><div class="chart-title">Valor Ventas Pauta (Mill. COP)</div><canvas id="salesTrend" height="200"></canvas></div>
+  </div>
+  <div class="insight insight-gold mt16">
+    <div class="insight-icon">🏅</div>
+    <div class="insight-body"><h4>Abril 2026 — Mejor Mes del Año</h4>
+      <p>ROAS 10,2x · 372 ventas pauta · $72M ventas totales Shopify · Atribución 93% · <strong>Cumplimiento 314%</strong> del objetivo. El mes con mayor crecimiento YoY en todos los indicadores.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- CONCLUSIONES -->
+<section>
+  <div class="eyebrow">Estrategia</div>
+  <h2 class="sec-title">Conclusiones y Recomendaciones</h2>
+  <div style="border:1px solid rgba(192,132,252,.15);border-radius:16px;overflow:hidden">
+    <div style="display:grid;grid-template-columns:1fr 1fr">
+      <div class="conc-header">Conclusión</div><div class="conc-header" style="color:var(--neo2)">Recomendación</div>
+    </div>
+    <div class="conc-row"><div class="conc-cell lft">Abril fue el mejor mes del año con ROAS 10,2x y $66M en valor. Objetivo cumplido al 314%.</div><div class="conc-cell rgt">Mantener estrategia escalable, priorizando PMAX y Search como canales más eficientes.</div></div>
+    <div class="conc-row"><div class="conc-cell lft">Google PMAX logró ROAS 26,7x con 97 compras — el canal estrella del mes.</div><div class="conc-cell rgt">Incrementar presupuesto de PMAX progresivamente para capitalizar el aprendizaje algorítmico.</div></div>
+    <div class="conc-row"><div class="conc-cell lft">La separación Globos vs Fiesta identificó que Globos tiene ROAS 4x mayor que Fiesta.</div><div class="conc-cell rgt">Reasignar budget: Globos 70% / Fiesta 30%. Revisar creatividades y audiencias de Fiesta.</div></div>
+    <div class="conc-row"><div class="conc-cell lft">Cursos mostraron altísima eficiencia: ROAS 10,6x (Bogotá Básicos 24,6x, CIG 31,5x).</div><div class="conc-cell rgt">Ampliar cursos a nuevas ciudades (Cali, Barranquilla) replicando la estrategia de Bogotá.</div></div>
+    <div class="conc-row"><div class="conc-cell lft">IBC Miami ($452K) y Cúcuta ($104K) no generaron ventas — dos campañas sin retorno.</div><div class="conc-cell rgt">Revisar landing pages y estrategia de cierre para USA. Considerar email remarketing.</div></div>
+    <div class="conc-row"><div class="conc-cell lft">El rango 25-44 años concentra el 82% del valor de compras.</div><div class="conc-cell rgt">Concentrar 75%+ del presupuesto en 25-44 y probar mensajes premium para 45-54.</div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- PRESUPUESTO MAYO -->
+<section id="mayo">
+  <div class="eyebrow">Proyección</div>
+  <h2 class="sec-title">Presupuesto Mayo 2026</h2>
+  <div class="g2c">
+    <div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--neo);margin-bottom:16px">Shop · $5.700.000</h3>
+      <div class="budget-plat">
+        <div class="budget-plat-header"><span class="budget-plat-name" style="color:var(--neo)">Meta</span><span class="budget-plat-total">$3.600.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Instagram — Visitas Perfil</span><span><span class="budget-item-amt">$300.000</span><span class="budget-item-pct">3%</span></span></div>
+        <div class="budget-item"><span class="budget-item-name">De la Madre</span><span><span class="budget-item-amt">$1.800.000</span><span class="budget-item-pct">20%</span></span></div>
+        <div class="budget-item"><span class="budget-item-name">General Globos</span><span><span class="budget-item-amt">$1.000.000</span><span class="budget-item-pct">11%</span></span></div>
+        <div class="budget-item"><span class="budget-item-name">General Fiesta</span><span><span class="budget-item-amt">$500.000</span><span class="budget-item-pct">6%</span></span></div>
+      </div>
+      <div class="budget-plat">
+        <div class="budget-plat-header"><span class="budget-plat-name" style="color:var(--cyan)">TikTok</span><span class="budget-plat-total">$600.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">General Globos / Fiestas</span><span><span class="budget-item-amt">$600.000</span><span class="budget-item-pct">7%</span></span></div>
+      </div>
+      <div class="budget-plat">
+        <div class="budget-plat-header"><span class="budget-plat-name" style="color:var(--google)">Google</span><span class="budget-plat-total">$1.500.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Search General</span><span><span class="budget-item-amt">$900.000</span><span class="budget-item-pct">10%</span></span></div>
+        <div class="budget-item"><span class="budget-item-name">PMAX General</span><span><span class="budget-item-amt">$600.000</span><span class="budget-item-pct">7%</span></span></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--gold);margin-bottom:16px">Cursos · $2.000.000</h3>
+      <div class="budget-plat">
+        <div class="budget-item"><span class="budget-item-name">Cúcuta</span><span class="budget-item-amt">$150.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Medellín</span><span class="budget-item-amt">$150.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Barranquilla 19 Mayo</span><span class="budget-item-amt">$200.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Pereira 20 Mayo</span><span class="budget-item-amt">$200.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Bogotá 20 Mayo</span><span class="budget-item-amt">$200.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Pasto 27 Mayo</span><span class="budget-item-amt">$200.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Montería 4 Junio</span><span class="budget-item-amt">$200.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">CIG</span><span class="budget-item-amt">$200.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">IBC — Miami</span><span class="budget-item-amt">$500.000</span></div>
+      </div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--neo2);margin-bottom:16px;margin-top:16px">Distribuidores · $2.000.000</h3>
+      <div class="budget-plat">
+        <div class="budget-item"><span class="budget-item-name">Globos Publicitarios</span><span class="budget-item-amt">$300.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Minoristas</span><span class="budget-item-amt">$700.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Mayoristas</span><span class="budget-item-amt">$600.000</span></div>
+        <div class="budget-item"><span class="budget-item-name">Leads Google</span><span class="budget-item-amt">$400.000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div style="background:var(--mid);border-top:1px solid rgba(192,132,252,.15);padding:40px 24px;text-align:center">
+  <div style="font-size:12px;font-weight:700;letter-spacing:3px;color:var(--neo);text-transform:uppercase;margin-bottom:8px">Tucán Marketing Digital</div>
+  <div style="font-size:14px;color:var(--dim)">La estrategia digital en tu marca es posible a través de nuestro equipo altamente calificado.</div>
+  <div style="font-size:11px;color:rgba(122,92,170,.5);margin-top:16px">Informe Pauta Digital · Sempertex · Abril 2026</div>
+</div>
+
+<script>
+// ── Tab switcher ─────────────────────────────────────────────────────────────
+function switchTab(section, tab, el){
+  document.querySelectorAll('[id^="'+section+'-"]').forEach(t=>t.classList.remove('active'));
+  document.getElementById(section+'-'+tab).classList.add('active');
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── Animate funnel bars on scroll ────────────────────────────────────────────
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.funnel-bar[data-w],.roas-row-bar[data-w]').forEach(b=>{
+        setTimeout(()=>{b.style.width=b.dataset.w+'%'},100);
+      });
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('#funnel-container,section').forEach(s=>obs.observe(s));
+
+// ── Charts ────────────────────────────────────────────────────────────────────
+const CO = { color:'rgba(192,132,252,.15)', fontColor:'#7A5CAA' };
+
+// Age chart
+new Chart(document.getElementById('ageChart'),{
+  type:'bar',
+  data:{
+    labels:['18-24','25-34','35-44','45-54','55-64','65+'],
+    datasets:[{
+      label:'Compras',
+      data:[10,79,69,16,5,1],
+      backgroundColor:['rgba(192,132,252,.5)','rgba(251,192,45,.8)','rgba(192,132,252,.7)','rgba(45,212,145,.6)','rgba(192,132,252,.35)','rgba(192,132,252,.2)'],
+      borderRadius:6
+    }]
+  },
+  options:{
+    responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.parsed.y} compras`}}},
+    scales:{
+      x:{grid:{color:CO.color},ticks:{color:CO.fontColor}},
+      y:{grid:{color:CO.color},ticks:{color:CO.fontColor}}
+    }
+  }
+});
+
+// Platform chart
+new Chart(document.getElementById('platChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Meta Shop','TikTok','Google Search','Google PMAX'],
+    datasets:[{data:[98,15,66,97],backgroundColor:['rgba(59,130,246,.8)','rgba(56,189,248,.8)','rgba(52,211,153,.6)','rgba(45,212,145,.9)'],borderWidth:0,hoverOffset:8}]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{position:'bottom',labels:{color:'#7A5CAA',padding:16,font:{size:11}}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed} compras`}}
+    }
+  }
+});
+
+// ROAS chart
+new Chart(document.getElementById('roasChart'),{
+  type:'bar',
+  data:{
+    labels:['Meta Shop','TikTok','G. Search','G. PMAX'],
+    datasets:[{
+      label:'ROAS',
+      data:[7.3,3.7,12.7,26.7],
+      backgroundColor:['rgba(59,130,246,.7)','rgba(56,189,248,.7)','rgba(52,211,153,.7)','rgba(45,212,145,.9)'],
+      borderRadius:6
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`ROAS ${ctx.parsed.x}x`}}},
+    scales:{
+      x:{grid:{color:CO.color},ticks:{color:CO.fontColor,callback:v=>v+'x'}},
+      y:{grid:{color:CO.color},ticks:{color:CO.fontColor}}
+    }
+  }
+});
+
+// ROAS trend
+new Chart(document.getElementById('roasTrend'),{
+  type:'line',
+  data:{
+    labels:['Ene','Feb','Mar','Abr'],
+    datasets:[{
+      label:'ROAS',data:[3.6,6.1,6.0,10.2],
+      borderColor:'rgba(251,192,45,1)',backgroundColor:'rgba(251,192,45,.1)',
+      borderWidth:3,pointRadius:6,pointBackgroundColor:'rgba(251,192,45,1)',
+      tension:.35,fill:true
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`ROAS ${ctx.parsed.y}x`}}},
+    scales:{
+      x:{grid:{color:CO.color},ticks:{color:CO.fontColor}},
+      y:{grid:{color:CO.color},ticks:{color:CO.fontColor,callback:v=>v+'x'}}
+    }
+  }
+});
+
+// Sales trend
+new Chart(document.getElementById('salesTrend'),{
+  type:'bar',
+  data:{
+    labels:['Ene','Feb','Mar','Abr'],
+    datasets:[{
+      label:'Val. Pauta',data:[14.6,26.7,41.9,66.0],
+      backgroundColor:['rgba(192,132,252,.5)','rgba(192,132,252,.6)','rgba(192,132,252,.7)','rgba(251,192,45,.8)'],
+      borderRadius:8
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`$${ctx.parsed.y}M`}}},
+    scales:{
+      x:{grid:{color:CO.color},ticks:{color:CO.fontColor}},
+      y:{grid:{color:CO.color},ticks:{color:CO.fontColor,callback:v=>'$'+v+'M'}}
+    }
+  }
+});
+
+// ── Active nav on scroll ──────────────────────────────────────────────────────
+const sections = document.querySelectorAll('section[id],#hero');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id});
+  navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+</script>
+</body>
+</html>
